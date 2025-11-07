@@ -1,0 +1,38 @@
+<FormaButton@Button>:
+    font_size: self.width / 3
+    color: '#FFFFFF'
+
+BoxLayout:
+    orientation: 'vertical'
+    padding: 5
+    spacing: 5
+
+    # --- Pantalla de entrada ---
+    TextInput:
+        id: entry
+        halign: 'right'
+        font_size: 35
+        multiline: False
+
+    # --- Botones de modo ---
+    BoxLayout:
+        size_hint_y: None
+        height: '60dp'
+        spacing: 5
+        FormaButton:
+            text: "Básica"
+            on_press: app.cambiar_modo("basica")
+            background_color: '#0080FF'
+        FormaButton:
+            text: "Científica"
+            on_press: app.cambiar_modo("cientifica")
+            background_color: '#00C000'
+        FormaButton:
+            text: "Compleja"
+            on_press: app.cambiar_modo("complejos")
+            background_color: '#C000C0'
+
+    # --- Contenedor de modos dinámico ---
+    BoxLayout:
+        id: modo_container
+        orientation: 'vertical'
